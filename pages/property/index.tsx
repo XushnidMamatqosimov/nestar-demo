@@ -1,6 +1,14 @@
-const PropertyList=()=>{
+import withLayoutBasic from "@/libs/layout/LayoutBasics";
+import { Container, Stack } from "@mui/material";
+import { NextPage } from "next";
+
+const PropertyList: NextPage = () => {
     console.log("Properties component => Pages router");
-  return <div>PROPERTY LIST</div>
+    return (
+        <>
+            <Container>PropertyList </Container>
+        </>
+    )
 }
 
-export default PropertyList;
+export default withLayoutBasic(PropertyList);

@@ -1,6 +1,8 @@
+import withLayoutBasic from "@/libs/layout/LayoutBasics";
+import { NextPage } from "next";
 import { useState } from "react";
 
-const Community = () => {
+const Community: NextPage = () => {
     console.log("Community Component Pages Routing");
     const [title, setTitle] = useState<string>("Hello");
     return (
@@ -10,4 +12,4 @@ const Community = () => {
         </div>);
 }
 
-export default Community;
+export default withLayoutBasic(Community);
