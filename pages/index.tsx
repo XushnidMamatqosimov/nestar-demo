@@ -6,13 +6,18 @@ import TopProperties from "@/libs/components/homepage/TopProperties";
 import TopAgents from "@/libs/components/homepage/TopAgents";
 import { Stack } from "@mui/material";
 import { NextPage } from "next";
+import useDeviceDetect from "@/libs/hooks/useDeviceDetect";
 /* import "swiper/css";
 import "swiper/css/pagination";
 import "swiper/css/navigation"; */
 
 const Home: NextPage = () => {
-  return (
-    <>
+  const device = useDeviceDetect();
+
+  if (device === "mobile") {
+    return <Stack>HomePage Mobile</Stack>
+  } else {
+    return (
       <Stack className="home-page">
         <Stack flexDirection={"column"}>
           <TrendProperties />
@@ -22,9 +27,8 @@ const Home: NextPage = () => {
           <TopAgents />
         </Stack>
       </Stack>
-
-    </>
-  )
+    )
+  }
 }
 
 export default withLayoutMain(Home);

@@ -7,6 +7,7 @@ import Filter from '@/libs/components/property/Filter';
 import PropertyCard from '@/libs/components/property/PropertyCard';
 import type { PropertiesInquiry } from '@/libs/types/property/property.input';
 import type { Property } from '@/libs/types/property/property';
+import useDeviceDetect from '@/libs/hooks/useDeviceDetect';
 
 const initialInput: PropertiesInquiry = {
   page: 1,
@@ -18,6 +19,9 @@ const initialInput: PropertiesInquiry = {
 };
 
 const PropertyList: NextPage = () => {
+  const device = useDeviceDetect();
+
+
   const router = useRouter();
   const [searchFilter, setSearchFilter] = useState<PropertiesInquiry>(initialInput);
   const properties: Property[] = [];
@@ -27,7 +31,7 @@ const PropertyList: NextPage = () => {
     try {
       const input: unknown = JSON.parse(router.query.input);
       if (input && typeof input === 'object' && 'search' in input &&
-          typeof input.search === 'object' && input.search !== null) {
+        typeof input.search === 'object' && input.search !== null) {
         setSearchFilter({ ...initialInput, ...input, search: input.search as PropertiesInquiry['search'] });
       }
     } catch {
@@ -35,29 +39,34 @@ const PropertyList: NextPage = () => {
     }
   }, [router.query.input]);
 
-  return (
-    <div id="property-list-page" style={{ position: 'relative' }}>
-      <Stack className="container">
-        <Stack className="property-page">
-          <Stack className="filter-config">
-            <Filter searchFilter={searchFilter} setSearchFilter={setSearchFilter} initialInput={initialInput} />
-          </Stack>
-          <Stack className="main-config" mb="76px">
-            <Stack className="list-config">
-              {properties.length ? properties.map((property) => (
-                <PropertyCard key={property._id} property={property} />
-              )) : (
-                <div className="no-data">
-                  <img src="/img/icons/icoAlert.svg" alt="" />
-                  <p>No properties available yet.</p>
-                </div>
-              )}
+
+  if (device === "mobile") {
+    return <Stack>PropertyList Mobile</Stack>
+  } else {
+    return (
+      <div id="property-list-page" style={{ position: 'relative' }}>
+        <Stack className="container">
+          <Stack className="property-page">
+            <Stack className="filter-config">
+              <Filter searchFilter={searchFilter} setSearchFilter={setSearchFilter} initialInput={initialInput} />
+            </Stack>
+            <Stack className="main-config" mb="76px">
+              <Stack className="list-config">
+                {properties.length ? properties.map((property) => (
+                  <PropertyCard key={property._id} property={property} />
+                )) : (
+                  <div className="no-data">
+                    <img src="/img/icons/icoAlert.svg" alt="" />
+                    <p>No properties available yet.</p>
+                  </div>
+                )}
+              </Stack>
             </Stack>
           </Stack>
         </Stack>
-      </Stack>
-    </div>
-  );
+      </div>
+    );
+  }
 };
 
 export default withLayoutBasic(PropertyList);

@@ -1,11 +1,11 @@
 /** IMPORTS **/
-@import '../variables.scss';
-@import './general.scss';
+@use '../variables' as *;
+@use './general';
 
-@import './homepage/homepage';
+@use './homepage/homepage';
 
-@import './property/property';
-@import './property/detail.scss';
+@use './property/property';
+@use './property/detail';
 
 // @import '/scss/pc/agent/agent';
 // @import '/scss/pc/agent/detail.scss';

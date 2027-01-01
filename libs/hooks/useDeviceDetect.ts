@@ -1,5 +1,15 @@
-import useMediaQuery from '@mui/material/useMediaQuery';
+import { useEffect, useState } from 'react';
 
-export default function useDeviceDetect() {
-  return useMediaQuery('(max-width: 767px)') ? 'mobile' : 'desktop';
-}
+const useDeviceDetect = (): string => {
+	const [device, setDevice] = useState<string>('desktop');
+
+	useEffect(() => {
+		const userAgent = navigator.userAgent;
+		const isMobile = /Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(userAgent);
+		setDevice(isMobile ? 'mobile' : 'desktop');
+	}, []);
+
+	return device;
+};
+
+export default useDeviceDetect;

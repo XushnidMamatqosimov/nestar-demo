@@ -1,6 +1,6 @@
 /* Imports */
-@import "variables.scss";
-@import "reset.scss";
+@use "variables" as *;
+@use "reset";
 
 /* VERSION: PC */
 #pc-wrap {
