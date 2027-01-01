@@ -9,21 +9,21 @@ const Home: NextPage = () => {
       <Stack>
         <Stack flexDirection={"column"}>
           <Stack>
+            <Box className="container">Trend Properties</Box>
+          </Stack>
+          <Stack>
             <Box className="container">Popular Properties</Box>
           </Stack>
           <Stack>
-            <Box className="container">Top Agents</Box>
+            <Box className="container">Advertisement</Box>
           </Stack>
           <Stack>
             <Box className="container">Top Properties</Box>
           </Stack>
           <Stack>
-            <Box className="container">Events</Box>
+            <Box className="container">Top Agents</Box>
           </Stack>
-
-
         </Stack>
-
       </Stack>
 
     </>

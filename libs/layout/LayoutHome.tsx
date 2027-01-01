@@ -1,7 +1,6 @@
 import { Stack } from "@mui/material"
 import Head from "next/head"
 import Top from "../Top";
-import Footer from "../Footer";
 import HeaderFilter from "../components/homepage/HeaderFilter";
 
 
@@ -13,7 +12,7 @@ const withLayoutMain = (Component: any) => {
         <Head>
           <title>Nestar</title>
         </Head>
-        <Stack id="pc-wrap">
+        <>
           <Stack id={"top"}>
             <Top />
           </Stack>
@@ -27,11 +26,7 @@ const withLayoutMain = (Component: any) => {
             <Component {...props} />
           </Stack>
 
-          <Stack id={"footer"}>
-            <Footer />
-          </Stack>
-
-        </Stack>
+        </>
       </>
 
     )

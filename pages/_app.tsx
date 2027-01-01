@@ -6,6 +6,7 @@ import type { AppProps } from "next/app";
 import { useState } from "react";
 import "../scss/app.scss";
 import "../scss/pc/main.scss";
+import Footer from "@/libs/Footer";
 
 export default function App({ Component, pageProps }: AppProps) {
   // @ts-ignore
@@ -13,7 +14,12 @@ export default function App({ Component, pageProps }: AppProps) {
   return (
     <ThemeProvider theme={theme}>
       <CssBaseline />
-      <Component {...pageProps} />
+      <div id="pc-wrap">
+        <Component {...pageProps} />
+        <footer id="footer">
+          <Footer />
+        </footer>
+      </div>
     </ThemeProvider>
   );
 }

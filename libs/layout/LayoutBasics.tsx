@@ -1,6 +1,5 @@
 import { Stack } from "@mui/material"
 import Head from "next/head"
-import Footer from "../Footer"
 import Top from "../Top"
 
 const withLayoutBasic = (Component: any) => {
@@ -10,7 +9,7 @@ const withLayoutBasic = (Component: any) => {
         <Head>
           <title>Nestar</title>
         </Head>
-        <Stack id="pc-wrap">
+        <>
           <Stack id={"top"}>
             <Top />
           </Stack>
@@ -23,7 +22,7 @@ const withLayoutBasic = (Component: any) => {
 							}}
 						>
 							<Stack className={'container'}>
-								<strong>Property Search</strong>
+								<strong> Search</strong>
 								<span>We are glad to see you again!</span>
 							</Stack>
 						</Stack>
@@ -32,11 +31,7 @@ const withLayoutBasic = (Component: any) => {
             <Component {...props} />
           </Stack>
 
-          <Stack id={"footer"}>
-            <Footer />
-          </Stack>
-
-        </Stack>
+        </>
       </>
 
     )

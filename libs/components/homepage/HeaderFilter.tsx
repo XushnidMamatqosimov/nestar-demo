@@ -1,7 +1,5 @@
 import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Stack, Box, Modal, Divider, Button } from '@mui/material';
-//@ts-ignore
-import useDeviceDetect from '../../hooks/useDeviceDetect';
 import ExpandMoreIcon from '@mui/icons-material/ExpandMore';
 import CloseIcon from '@mui/icons-material/Close';
 import FormControl from '@mui/material/FormControl';
@@ -11,7 +9,7 @@ import { propertySquare, propertyYears } from '../../config';//@ts-ignore
 import { PropertyLocation, PropertyType } from '../../enums/property.enum';//@ts-ignore
 import { PropertiesInquiry } from '../../types/property/property.input';
 import { useRouter } from 'next/router';//@ts-ignore
-import { useTranslation } from 'next-i18next';
+
 
 const style = {
 	position: 'absolute' as 'absolute',
@@ -36,13 +34,17 @@ const MenuProps = {
 const thisYear = new Date().getFullYear();
 
 interface HeaderFilterProps {
-	initialInput: PropertiesInquiry;
+	initialInput?: PropertiesInquiry;
 }
 
 const HeaderFilter = (props: HeaderFilterProps) => {
-	const { initialInput } = props;
-	const device = useDeviceDetect();
-	const { t, i18n } = useTranslation('common');
+	const initialInput: PropertiesInquiry = props.initialInput ?? {
+		page: 1,
+		limit: 9,
+		search: { squaresRange: { start: 0, end: 500 }, pricesRange: { start: 0, end: 2000000 } },
+	};
+	// const device = useDeviceDetect();
+	const t = (text: string) => text;
 	const [searchFilter, setSearchFilter] = useState<PropertiesInquiry>(initialInput);
 	// const locationRef: any = useRef();
 	// const typeRef: any = useRef();
@@ -167,7 +169,7 @@ const HeaderFilter = (props: HeaderFilterProps) => {
 	);
 
 	const propertyBedSelectHandler = useCallback(
-		async (number: Number) => {
+		async (number: number) => {
 			try {
 				if (number != 0) {
 					if (searchFilter?.search?.bedsList?.includes(number)) {
@@ -175,7 +177,7 @@ const HeaderFilter = (props: HeaderFilterProps) => {
 							...searchFilter,
 							search: {
 								...searchFilter.search,
-								bedsList: searchFilter?.search?.bedsList?.filter((item: Number) => item !== number),
+								bedsList: searchFilter?.search?.bedsList?.filter((item: number) => item !== number),
 							},
 						});
 					} else {
@@ -315,10 +317,7 @@ const HeaderFilter = (props: HeaderFilterProps) => {
 		}
 	};
 
-	if (device === 'mobile') {
-		return <div>HEADER FILTER MOBILE</div>;
-	} else {
-		return (
+	return (
 			<>
 				<Stack className={'search-box'}>
 					<Stack className={'select-box'}>
@@ -560,24 +559,7 @@ const HeaderFilter = (props: HeaderFilterProps) => {
 				</Modal>
 			</>
 		);
-	}
 };
 
-HeaderFilter.defaultProps = {
-	initialInput: {
-		page: 1,
-		limit: 9,
-		search: {
-			squaresRange: {
-				start: 0,
-				end: 500,
-			},
-			pricesRange: {
-				start: 0,
-				end: 2000000,
-			},
-		},
-	},
-};
 
 export default HeaderFilter;

@@ -26,11 +26,6 @@ const Top = () => {
                 <span>Login / Register</span>
               </div>
             </Link>
-            <div className="lan-box">
-              <Box component="div" className="flag">
-                <img src="/img/flag/langen.png" alt="English" />
-              </Box>
-            </div>
           </Box>
         </Stack>
       </Stack>

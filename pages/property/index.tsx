@@ -3,11 +3,10 @@ import { Container, Stack } from "@mui/material";
 import { NextPage } from "next";
 
 const PropertyList: NextPage = () => {
-    console.log("Properties component => Pages router");
     return (
-        <>
-            <Container>PropertyList </Container>
-        </>
+        <div style={{margin: "20px 0"}}>
+            <Stack className="container">PropertyList </Stack>
+        </div>
     )
 }
 
