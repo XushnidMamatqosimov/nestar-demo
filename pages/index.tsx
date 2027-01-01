@@ -3,19 +3,29 @@ import { Box, Container, Stack } from "@mui/material";
 import { brown } from "@mui/material/colors";
 import { NextPage } from "next";
 
-const Home: NextPage = () =>{
+const Home: NextPage = () => {
   return (
     <>
-          <Container>
+      <Stack>
         <Stack flexDirection={"column"}>
-          <Box>Popular Properties</Box>
-          <Box>Top Agents</Box>
-          <Box>Top Properties</Box>
-          <Box>Events</Box>
+          <Stack>
+            <Box className="container">Popular Properties</Box>
+          </Stack>
+          <Stack>
+            <Box className="container">Top Agents</Box>
+          </Stack>
+          <Stack>
+            <Box className="container">Top Properties</Box>
+          </Stack>
+          <Stack>
+            <Box className="container">Events</Box>
+          </Stack>
+
+
         </Stack>
-        
-      </Container>
-      
+
+      </Stack>
+
     </>
   )
 }
