@@ -3,6 +3,7 @@ export interface Property {
   propertyTitle: string;
   propertyDesc?: string;
   propertyAddress: string;
+  propertyLocation?: string;
   propertyImages: string[];
   propertyPrice: number;
   propertyBeds: number;
