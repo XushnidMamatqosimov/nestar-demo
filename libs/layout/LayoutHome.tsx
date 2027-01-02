@@ -1,13 +1,14 @@
 import { Stack } from "@mui/material"
 import Head from "next/head"
 import Top from "../Top";
+import Footer from "../Footer";
 import HeaderFilter from "../components/homepage/HeaderFilter";
 import useDeviceDetect from "../hooks/useDeviceDetect";
 
 
 
 const withLayoutMain = (Component: any) => {
-  return (props: any) => {
+  return function HomeLayout(props: any) {
     const device = useDeviceDetect();
 
     if (device === "mobile") {
@@ -38,7 +39,7 @@ const withLayoutMain = (Component: any) => {
           <Head>
             <title>Nestar</title>
           </Head>
-          <>
+          <Stack id="pc-wrap">
             <Stack id={"top"}>
               <Top />
             </Stack>
@@ -51,8 +52,10 @@ const withLayoutMain = (Component: any) => {
             <Stack id={"main"}>
               <Component {...props} />
             </Stack>
-
-          </>
+            <Stack id="footer">
+              <Footer />
+            </Stack>
+          </Stack>
         </>
 
       )

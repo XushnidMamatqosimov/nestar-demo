@@ -37,12 +37,12 @@ const withLayoutBasic = (Component: any) => {
           <Head>
             <title>Nestar</title>
           </Head>
-          <>
+          <Stack id="pc-wrap">
             <Stack id={"top"}>
               <Top />
             </Stack>
             <Stack
-              className={`header-basic }`}
+              className="header-basic"
               style={{
                 backgroundImage: `url(/img/banner/properties.png)`,
                 backgroundSize: 'cover',
@@ -58,8 +58,10 @@ const withLayoutBasic = (Component: any) => {
             <Stack id={"main"}>
               <Component {...props} />
             </Stack>
-
-          </>
+            <Stack id="footer">
+              <Footer />
+            </Stack>
+          </Stack>
         </>
 
       )
